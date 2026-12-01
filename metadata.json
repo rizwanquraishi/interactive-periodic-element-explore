@@ -1,0 +1,6 @@
+{
+  "name": "Interactive Periodic Element Explorer",
+  "description": "An interactive periodic table and Bohr electron shell visualizer built with pure HTML5, CSS3, and Vanilla JavaScript.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

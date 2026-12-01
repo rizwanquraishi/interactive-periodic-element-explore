@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive Periodic Element Explorer</title>
+    <meta
+      name="description"
+      content="An interactive periodic table and Bohr electron shell visualizer for exploring all 118 chemical elements, atomic properties, and everyday uses."
+    />
+    <meta property="og:title" content="Interactive Periodic Element Explorer" />
+    <meta
+      property="og:description"
+      content="Explore all 118 elements with live search, category filters, scientific properties, and an animated Bohr electron shell diagram."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top-bar">
+      <a href="#table-section" class="brand-title">Interactive Periodic Element Explorer</a>
+      <nav class="top-nav" aria-label="Page sections">
+        <a href="#table-section" class="nav-link">Periodic Table</a>
+        <a href="#atomic-model" class="nav-link">Electron Shells</a>
+        <a href="#legend-section" class="nav-link">Classification</a>
+      </nav>
+      <div class="top-actions">
+        <button type="button" id="random-element-btn" class="primary-action-btn">
+          Random Element
+        </button>
+      </div>
+    </header>
+
+    <section class="controls-bar" aria-label="Search and category filtering">
+      <div class="controls-inner">
+        <div class="search-row">
+          <div class="search-field-wrap">
+            <svg
+              class="search-icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <label for="search-input" class="sr-only">
+              Search elements by name, symbol, or atomic number
+            </label>
+            <input
+              type="search"
+              id="search-input"
+              class="search-input"
+              placeholder="Search by name, symbol, or atomic number (e.g. Carbon, Fe, 79)..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button
+              type="button"
+              id="clear-search-btn"
+              class="clear-search-btn"
+              aria-label="Clear search query"
+              hidden
+            >
+              Clear
+            </button>
+          </div>
+          <div class="controls-meta">
+            <span id="match-count" class="match-count">118 of 118 elements</span>
+            <button type="button" id="reset-filters-btn" class="reset-btn">
+              Reset Filter
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="category-filters"
+          class="category-filters"
+          role="group"
+          aria-label="Filter elements by chemical category"
+        ></div>
+      </div>
+    </section>
+
+    <main class="workspace">
+      <section id="table-section" class="table-stage" aria-label="Periodic table of elements">
+        <div id="empty-state" class="empty-state" hidden>
+          <p class="empty-state-title">No elements match the active search or category filter.</p>
+          <p class="empty-state-desc">
+            Try searching by element name, chemical symbol, or atomic number from 1 to 118.
+          </p>
+          <button type="button" id="empty-reset-btn" class="reset-btn">
+            Reset Filter
+          </button>
+        </div>
+
+        <div class="table-scroll-frame">
+          <div id="periodic-table" class="periodic-table" role="grid" aria-label="Periodic Table"></div>
+        </div>
+
+        <section id="legend-section" class="legend-panel" aria-label="Periodic table legend">
+          <div class="legend-block">
+            <h2 class="legend-heading">Category Classification</h2>
+            <div id="category-legend" class="category-legend"></div>
+          </div>
+          <div class="legend-block legend-states">
+            <h2 class="legend-heading">State at 25 °C (298 K)</h2>
+            <div class="state-legend-list">
+              <span class="state-legend-item"><strong>S</strong> Solid</span>
+              <span class="state-legend-item"><strong>L</strong> Liquid</span>
+              <span class="state-legend-item"><strong>G</strong> Gas</span>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <aside
+        id="detail-panel"
+        class="detail-inspector"
+        aria-label="Selected element details"
+        aria-live="polite"
+      >
+        <div class="inspector-nav">
+          <button type="button" id="prev-element-btn" class="step-btn" aria-label="Previous element">
+            ← Prev
+          </button>
+          <span id="element-index" class="element-index">14 / 118</span>
+          <button type="button" id="next-element-btn" class="step-btn" aria-label="Next element">
+            Next →
+          </button>
+        </div>
+
+        <div class="element-hero">
+          <div id="detail-tile" class="detail-tile" data-category="metalloid">
+            <span id="detail-tile-number" class="detail-tile-number">14</span>
+            <span id="detail-tile-symbol" class="detail-tile-symbol">Si</span>
+            <span id="detail-tile-mass" class="detail-tile-mass">28.085</span>
+          </div>
+          <div class="element-hero-meta">
+            <h1 id="detail-name" class="detail-name">Silicon</h1>
+            <p id="detail-subtitle" class="detail-subtitle">
+              Metalloid · Period 3 · Group 14 · Solid at 25 °C
+            </p>
+            <p id="detail-config-inline" class="detail-config-inline">
+              [Ne] 3s² 3p²
+            </p>
+          </div>
+        </div>
+
+        <section id="atomic-model" class="bohr-section" aria-label="Electron shell diagram">
+          <div class="bohr-header">
+            <div>
+              <h2 class="section-heading">Bohr Electron Shell Model</h2>
+              <p id="shell-summary" class="shell-summary">3 shells · 14 electrons</p>
+            </div>
+            <button type="button" id="toggle-orbit-btn" class="orbit-toggle-btn" aria-pressed="true">
+              Pause Orbit
+            </button>
+          </div>
+
+          <div class="canvas-stage">
+            <canvas
+              id="bohr-canvas"
+              width="320"
+              height="320"
+              aria-label="Animated Bohr electron shell diagram"
+            ></canvas>
+            <p id="canvas-hint" class="canvas-hint">
+              Hover a ring or select a shell below to inspect orbital electrons.
+            </p>
+          </div>
+
+          <div id="shell-readout" class="shell-readout" role="group" aria-label="Electron shells"></div>
+        </section>
+
+        <section class="properties-section" aria-label="Atomic and physical properties">
+          <h2 class="section-heading">Key Properties</h2>
+          <dl class="properties-grid">
+            <div class="prop-item">
+              <dt class="prop-label">Atomic Number</dt>
+              <dd id="prop-number" class="prop-value mono">14</dd>
+            </div>
+            <div class="prop-item">
+              <dt class="prop-label">Atomic Mass</dt>
+              <dd id="prop-mass" class="prop-value mono">28.085 u</dd>
+            </div>
+            <div class="prop-item">
+              <dt class="prop-label">Category</dt>
+              <dd id="prop-category" class="prop-value">Metalloid</dd>
+            </div>
+            <div class="prop-item">
+              <dt class="prop-label">Period &amp; Group</dt>
+              <dd id="prop-period-group" class="prop-value mono">P3 · G14</dd>
+            </div>
+            <div class="prop-item">
+              <dt class="prop-label">Room Temp State</dt>
+              <dd id="prop-state" class="prop-value">Solid</dd>
+            </div>
+            <div class="prop-item">
+              <dt class="prop-label">Electronegativity</dt>
+              <dd id="prop-electronegativity" class="prop-value mono">1.90</dd>
+            </div>
+            <div class="prop-item">
+              <dt class="prop-label">Melting Point</dt>
+              <dd id="prop-melting" class="prop-value mono">1687 K</dd>
+            </div>
+            <div class="prop-item">
+              <dt class="prop-label">Boiling Point</dt>
+              <dd id="prop-boiling" class="prop-value mono">3538 K</dd>
+            </div>
+            <div class="prop-item">
+              <dt class="prop-label">Density</dt>
+              <dd id="prop-density" class="prop-value mono">2.33 g/cm³</dd>
+            </div>
+            <div class="prop-item">
+              <dt class="prop-label">Discovered</dt>
+              <dd id="prop-discovered" class="prop-value mono">1824</dd>
+            </div>
+          </dl>
+          <div class="config-block">
+            <span class="prop-label">Full Electron Configuration</span>
+            <p id="prop-config" class="config-value mono">1s² 2s² 2p⁶ 3s² 3p²</p>
+          </div>
+        </section>
+
+        <section class="summary-section" aria-label="Summary and everyday uses">
+          <h2 class="section-heading">Characteristics</h2>
+          <p id="detail-summary" class="detail-summary"></p>
+
+          <h3 class="uses-heading">Common Everyday Uses</h3>
+          <ul id="detail-uses" class="detail-uses"></ul>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <p>Interactive Periodic Element Explorer · Standard IUPAC atomic weights · Reference temperature 25 °C (298 K)</p>
+      <a href="#table-section" class="footer-link">Back to top</a>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
